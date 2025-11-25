@@ -1,0 +1,111 @@
+package OOPS.TASKS;
+import java.util.*;
+abstract class Employee{
+    private int id;
+    private String name;
+    private float salary;
+    Employee(int id,String name,float salary){
+        this.id=id;
+        this.name=name;
+        this.salary=salary;
+    }
+    public int getid(){
+        return id;
+    }
+    public String getname(){
+        return name;
+    }
+    public float getsalary(){
+        return salary;
+    }
+    abstract double calculatesalary();
+   void printDetails() {
+    System.out.println("ID: " + id + "| Name: " + name + "| Salary: " + salary);
+}
+}
+class FullTimeEmployee extends Employee{
+    private float bonus;
+    FullTimeEmployee(int id,String name,float salary,float bonus){
+        super(id, name, salary);
+        this.bonus=bonus;
+    }
+     double calculatesalary(){
+           return getsalary()+bonus;
+    }
+}
+class PartTimeEmployee extends Employee{
+    PartTimeEmployee(int id,String name,float salary){
+        super(id, name, salary);
+    }
+    double calculatesalary(){
+        return getsalary();
+    }
+}
+public class EmployeePayrollSystem {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        ArrayList<Employee> employees=new ArrayList<>();
+       while(true){
+       
+        System.out.println("Menu:");
+        System.out.println("     1.Add Employee");
+        System.out.println("     2.Display Employees");
+        System.out.println("     3.Display Salary");
+        System.out.println("     4.Exit");
+        System.out.println();
+        System.out.println("Enter the Choice");
+        int choice=sc.nextInt();
+        switch((choice)){
+            case 1:
+                System.out.println("Enter the type of Employee");
+                String type=sc.nextLine();
+                 System.out.println("Enter the id");
+                  int n=sc.nextInt();
+                  sc.nextLine();
+                  System.out.println("Enter the name:");
+                  String name=sc.nextLine();
+                  System.out.println("Enter the salary");
+                  float salary=sc.nextFloat();
+                if(type.equalsIgnoreCase("Fulltime")){
+                  System.out.println("Enter the bonus");
+                  float bonus=sc.nextFloat();
+                  Employee f=new FullTimeEmployee(n, name, salary, bonus);
+                  employees.add(f);
+                    
+                }else if(type.equalsIgnoreCase("Parttime")){
+    
+                  Employee p=new PartTimeEmployee(n, name, salary);
+                  employees.add(p); 
+                }else{
+                    System.out.println("Enter the valid type either Fulltime or Parttime");
+                }
+                break;
+            case 2:
+                if(employees.size()==0){
+                    System.out.println("Add the employees first and then see the employee details");
+                }else{
+                System.out.println("Employee Details");
+                for(Employee e:employees){
+                   e.printDetails();
+                }
+            }
+                break;
+            case 3:
+                if(employees.size()==0){
+                    System.out.println("Add the employees salaries and then see the employee salary of an employee");
+                }else{
+                 System.out.println("Calculated Salaries");
+                 for(Employee e:employees){
+                    System.out.println(e.getname()+" Salary: "+e.calculatesalary());
+                 }
+                }
+                 break;
+            case 4:
+                    System.out.println("Exiting payroll system");
+                    return;
+            default:
+                System.out.println("Invalid choice");
+        }
+    }
+}    
+}
